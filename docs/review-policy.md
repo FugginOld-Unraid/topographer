@@ -184,8 +184,11 @@ hardening or a feature.
 - **The Proxmox nodes→guests tree inside the widget** — `0d8b8c7` reverted
   `da52d2e`. A widget is a service summary, not a dashboard; that view lives on
   the PVE host's dashboard.
-- **Per-module `CLAUDE.md` files** — `f4027dc` reverted `f3809a7`. One root
-  `CLAUDE.md`, pointing at CONTRIBUTING and CONTEXT.
+- **`CLAUDE.md` in this repo, root or per-module** — `f4027dc` reverted `f3809a7`,
+  which had added a root file plus one per module. The root file that survived
+  that revert has since been removed too: the global `~/.claude/CLAUDE.md` is the
+  only source of agent instructions, and CONTRIBUTING carries everything
+  repo-specific.
 - **`id_hint` in `unifi_snmp`** — written but never read, made redundant by
   `core/identity.py` (`238f737`).
 - **The native Unraid install path in `install.sh`** — retired in `a094297`. The
