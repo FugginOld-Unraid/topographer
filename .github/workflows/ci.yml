@@ -32,6 +32,8 @@ jobs:
         run: python tests/test_cards.py
       - name: Dashboard routing (boots the server on a free port)
         run: python tests/test_routes.py
+      - name: Review-policy pins (named seams + linux scanner self-containment)
+        run: python tests/test_review_policy.py
       - name: UniFi transforms + request path
         run: python -m collectors.unifi
       - name: Node identity + link resolution

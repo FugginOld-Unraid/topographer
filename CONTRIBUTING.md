@@ -38,6 +38,7 @@ python -m compileall -q .
 python tests/test_pipeline.py                    # collectors -> normalize -> enrich, on fixtures
 python tests/test_cards.py                       # card contract + network-cards adapter
 python tests/test_routes.py                      # boots topo_server on a free port, hits its routes
+python tests/test_review_policy.py               # docs/review-policy.md pins: named seams still exist
 python -m collectors.unifi                       # unifi transforms + the single GET/POST request path
 python -m core.identity                          # node id rule + link endpoint resolution
 python -m collectors.arpscan                     # arp-scan + nmap output parsers
@@ -69,6 +70,10 @@ bash tests/test_uninstall_unraid.sh              # uninstaller only removes its 
 (`widgets/*` use relative imports — run via `python -m widgets.<mod>`, like `collectors/`.)
 Also in CI: `bash -n *.sh tests/*.sh`; `.ps1` files must be ASCII; dashboard JS via `node --check`
 on the extracted `<script>` block.
+
+Findings from an agent review are adjudicated against
+[docs/review-policy.md](docs/review-policy.md) — the paths where "simplify this" is a defect in
+the review, each with the commit that paid for it. Read it before reviewing.
 
 Non-trivial logic leaves one runnable check behind — an `assert`-based `__main__` self-check in the
 module itself, or a small `tests/test_*.py`. No frameworks, no fixtures beyond `tests/fixtures/`.
