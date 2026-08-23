@@ -68,10 +68,10 @@ and killed the whole scan; `pingsweep` never calls `_tag()`, so its nodes landed
 (`cap=0`, `up=False`, `fill=0.0`) (`79d8e61`). Ingest is the one place foreign
 cards enter from every remote agent and every SSH-scanned host; it previously
 checked `isinstance(dict)` and nothing else. The falsy trap is the one
-`card.py`'s own docstring warns about.
+`card.py`'s module docstring warns about (`card.py:10`).
 
 `scanners/make_linux_topo.py` importing nothing from this repo (gotcha 2, comment
-at `:499`). `scan_host` pipes that file *alone* over SSH to machines without the
+at `:497`). `scan_host` pipes that file *alone* over SSH to machines without the
 repo. It is a Card by convention, not by import, and that is the deliberate
 exception.
 
@@ -189,8 +189,6 @@ hardening or a feature.
   that revert has since been removed too: the global `~/.claude/CLAUDE.md` is the
   only source of agent instructions, and CONTRIBUTING carries everything
   repo-specific.
-- **`id_hint` in `unifi_snmp`** — written but never read, made redundant by
-  `core/identity.py` (`238f737`).
 - **The native Unraid install path in `install.sh`** — retired in `a094297`. The
   container is the supported install there.
 - **Required `url`/`token` fields on the proxmox/unifi widget forms** — removed in
@@ -198,8 +196,13 @@ hardening or a feature.
 - **File-based widget icons (`wicons/<name>.svg`)** — those files do not exist;
   `a050175` shipped them and every widget fell back to a monogram until `22583f8`
   restored the `/icon` proxy. Monogram is the fallback, not the source.
-- **A per-load skin auto-save** — `165fd64`. The one-time migration flag exists
-  because the old auto-save masked a changed default in returning browsers.
+- ~~**A per-load skin auto-save**~~ — `165fd64` added a one-time migration flag
+  because an auto-save on every load masked a changed default in returning
+  browsers. **Superseded by `72dec79`**, which dropped the named skins for
+  dark/light following the OS. There is no migration flag and no Unraid Dark
+  now, and `index.html` writes the preference on every `setTheme` by design —
+  it stores `''` for auto, so there is no default left to mask. Kept as the
+  record of why a stored skin value is a trap, not as a live prohibition.
 
 ## Documented boundaries
 
@@ -217,8 +220,18 @@ prohibition.
 - **Sidebar-row shaping staying in `topo_server`, not `store.py`** — it needs
   `server_ip`; the store is bytes in/out with nothing server-specific
   (`589f0b9`).
-- **Glances and the Widget Store are server-side only** — not in the agent
-  bundle. Check `AGENT_PATHS` before assuming an agent can reach something.
+- **`unifi_snmp`'s `id_hint`** — still emitted (`unifi_snmp.py:91`) and carried in
+  the SNMP fixture (`tests/test_pipeline.py:78`), though nothing reads it:
+  `core/identity.py` made it redundant, and `238f737` says *makes redundant*
+  rather than removing it. Deleting it is a defensible finding, but check
+  `build_index` first — the alias table is what replaced it, and the fixture
+  exercises that path with the hint present, so a green test after removing it
+  proves less than it looks.
+- **The Widget Store is server-side only**, and is not in the agent bundle.
+  Glances is **not** the same case: `core/glances.py` ships in `AGENT_PATHS`
+  (`agent_bundle.py:24`) so remote hosts run it and push. Only the *panel* is
+  server-side. CONTRIBUTING's "both server-side only" is loose about this.
+  Read `AGENT_PATHS` rather than either document.
 - **`renderers/html/index.html` is served from disk per request** — HTML/CSS/JS
   edits need a hard refresh, not a restart (gotcha 5). Caching it is a change to
   the dev loop, not an optimisation.

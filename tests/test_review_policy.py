@@ -54,7 +54,8 @@ def test_widget_fetch_is_ssrf_guarded():
 def test_widget_secret_policy_is_one_module():
     """238f737 — mask/whitelist/inherit in one place, applied on restore too."""
     assert "def clean(" in read("widgets", "policy.py")
-    assert "policy.clean(" in read("renderers", "html", "topo_server.py")
+    # the call site is `wpolicy.clean(` — match the alias, not a substring of it
+    assert "wpolicy.clean(" in read("renderers", "html", "topo_server.py")
 
 
 def test_export_id_resolves_against_the_store():
