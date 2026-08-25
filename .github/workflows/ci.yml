@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, dev]   # dev is where work is verified before a release merge
   pull_request:
 
 # CI only reads the repo; deny everything else on the GITHUB_TOKEN.

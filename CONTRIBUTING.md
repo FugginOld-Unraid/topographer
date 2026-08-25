@@ -13,9 +13,8 @@ Domain vocabulary — **Topology, Collector, Card, Store, Widget** — is define
 by IP/hostname, VLAN by subnet) → `core/enrich.py` (vendor via `core/oui.csv`, kind, aging) →
 `renderers/card.py` view-model → `renderers/html/` (the dashboard).
 
-Two dashboard subsystems live beside it, both server-side only (not in the agent bundle):
-**Glances** (this host's live metrics — `core/glances.py`; remote hosts push via the agent) and the
-**Widget Store** (`widgets/` + `renderers/html/widget_store.py`, `/api/widget-*` routes — see
+Two dashboard subsystems live beside it, neither of which the dashboard renders from a remote
+host's data: **Glances** (this host's live metrics — `core/glances.py`) and the **Widget Store** (`widgets/` + `renderers/html/widget_store.py`, `/api/widget-*` routes — see
 [CONTEXT.md](CONTEXT.md) → Widget, `docs/prd/widget-store.md`, `docs/widgets-adding.md`).
 
 ## Commands
@@ -110,10 +109,16 @@ These are not style preferences. Each one has broken something real.
    so `git pull` fails there. To ship agent-side code to a client: update + restart the dashboard
    **server** first (it builds the bundle from its own repo — `AGENT_PATHS` in
    `renderers/html/agent_bundle.py`), then re-run the bootstrap on the client to re-fetch.
+9. **A push to `main` ships to every user.** `.github/workflows/docker.yml` fires on `main` and
+   republishes `ghcr.io/fugginold/topographer:latest` — the image the Unraid Community Applications
+   template pulls — and `templates/topographer.xml` serves its `TemplateURL` and `ReadMe` from
+   `/main/`, so CA picks up whatever landed. Merging is a release, not a save. Work on `dev`; CI
+   runs there and `docker.yml` does not.
 
 ## Style
 
 - Python: stdlib-first, type hints, `from __future__ import annotations`. `requirements.txt` is
   intentionally tiny — don't add a dependency for what a few lines of stdlib can do.
 - Match the terseness and comment density of the file you are editing.
-- Pushes go straight to `main`; there is no feature-branch / PR flow on this repo.
+- **Work on `dev`, and stay there.** `main` is a publishing branch — see gotcha 9. Merge only
+  when the maintainer asks for a release.

@@ -10,7 +10,7 @@ propose re-introducing several of them, fluently. Every entry below carries the
 commit that paid for it.
 
 Arbitration order lives in global CLAUDE.md and is not restated. Repo
-operational rules — pipeline, commands, tests, the eight gotchas — live in
+operational rules — pipeline, commands, tests, the gotchas — live in
 [CONTRIBUTING.md](../CONTRIBUTING.md); vocabulary in [CONTEXT.md](../CONTEXT.md).
 
 ## Scope
@@ -18,8 +18,9 @@ operational rules — pipeline, commands, tests, the eight gotchas — live in
 **Superpowers** — process, all code. TDD here means the repo's own idiom: an
 `assert`-based `__main__` self-check in the module, or a small `tests/test_*.py`,
 registered in *both* `.github/workflows/ci.yml` and CONTRIBUTING → Tests. A plan
-does not outrank a self-check. There is no `docs/superpowers/` directory and no
-feature-branch flow to hang one off; pushes go straight to `main`.
+does not outrank a self-check. There is no `docs/superpowers/` directory to hang
+one off. Work lands on `dev`, which CI runs; `main` is a publishing branch
+(CONTRIBUTING gotcha 9) and merging to it is a release.
 
 **Ponytail** — `/ponytail-review` on a diff only, scoped to presentation and
 packaging: `renderers/html/index.html` markup and styling, docs, workflow files.
@@ -230,8 +231,8 @@ prohibition.
 - **The Widget Store is server-side only**, and is not in the agent bundle.
   Glances is **not** the same case: `core/glances.py` ships in `AGENT_PATHS`
   (`agent_bundle.py:24`) so remote hosts run it and push. Only the *panel* is
-  server-side. CONTRIBUTING's "both server-side only" is loose about this.
-  Read `AGENT_PATHS` rather than either document.
+  server-side. CONTRIBUTING said "both server-side only" until this was caught;
+  read `AGENT_PATHS` rather than any prose.
 - **`renderers/html/index.html` is served from disk per request** — HTML/CSS/JS
   edits need a hard refresh, not a restart (gotcha 5). Caching it is a change to
   the dev loop, not an optimisation.
