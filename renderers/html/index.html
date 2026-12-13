@@ -1314,7 +1314,7 @@ function wStoreDetail(t){
   if(t.built){ const inst=hel('button','wf-save','Install'); inst.type='button'; inst.onclick=()=>openWidgetForm(t,null); foot.appendChild(inst); }
   else{
     if(t.doc) foot.appendChild(extLink('Docs ↗',t.doc));
-    foot.appendChild(extLink('Add this widget ↗','https://github.com/FugginOld/topographer/blob/main/docs/widgets-adding.md','wf-save'));
+    foot.appendChild(extLink('Add this widget ↗','https://github.com/FugginOld-Unraid/topographer/blob/main/docs/widgets-adding.md','wf-save'));
   }
   wrap.appendChild(foot);
   storeNotice(t.label||t.id,wrap);

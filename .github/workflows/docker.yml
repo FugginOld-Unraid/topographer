@@ -1,6 +1,6 @@
 name: docker
 
-# Publishes ghcr.io/fugginold/topographer:latest — the image the Unraid
+# Publishes ghcr.io/fugginold-unraid/topographer:latest — the image the Unraid
 # Community Applications template (docker/topographer.xml) pulls.
 on:
   push:
