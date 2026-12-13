@@ -27,9 +27,9 @@ sets up a systemd service, so it starts on boot and restarts if it dies.
 
 1. **Fetch + install (no git needed):**
    ```bash
-   curl -fsSL https://raw.githubusercontent.com/FugginOld/topographer/main/update.sh | bash
+   curl -fsSL https://raw.githubusercontent.com/FugginOld-Unraid/topographer/main/update.sh | bash
    # to require a shared token from agents:
-   #   curl -fsSL https://raw.githubusercontent.com/FugginOld/topographer/main/update.sh | TOPO_TOKEN=pick-a-secret bash   (see Part E)
+   #   curl -fsSL https://raw.githubusercontent.com/FugginOld-Unraid/topographer/main/update.sh | TOPO_TOKEN=pick-a-secret bash   (see Part E)
    ```
    `update.sh` downloads the latest source tarball to `~/topographer` and
    runs `install.sh` for you. (Prefer git? `git clone … && ./install.sh` still
@@ -99,7 +99,7 @@ apt-get update
 apt-get install -y git python3 pciutils util-linux dmidecode
 
 # 2. get the repo
-git clone https://github.com/FugginOld/topographer.git
+git clone https://github.com/FugginOld-Unraid/topographer.git
 cd topographer
 
 # 3. start reporting (the server URL is required — ./install.sh printed it)
@@ -145,7 +145,7 @@ $env:TOPO_SERVER="http://<dashboard-ip>:8770"; irm http://<dashboard-ip>:8770/bo
 ### Manual
 
 ```powershell
-git clone https://github.com/FugginOld/topographer.git
+git clone https://github.com/FugginOld-Unraid/topographer.git
 cd topographer
 .\agent\report.ps1 -Server http://<dashboard-ip>:8770            # run once (name = hostname)
 .\agent\report.ps1 -Install -Server http://<dashboard-ip>:8770   # persist (scheduled task, see Part D)

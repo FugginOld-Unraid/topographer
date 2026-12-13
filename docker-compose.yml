@@ -4,7 +4,7 @@
 services:
   topographer:
     build: .
-    image: ghcr.io/fugginold/topographer:latest
+    image: ghcr.io/fugginold-unraid/topographer:latest
     container_name: topographer
     network_mode: host
     restart: unless-stopped
