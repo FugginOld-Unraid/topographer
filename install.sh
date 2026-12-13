@@ -23,7 +23,7 @@ Unraid detected — run the dashboard as a container instead of installing it he
   Community Applications:  search "topographer" and hit Install
   or by hand:              docker run -d --name topographer --network host \
                              -v /mnt/user/appdata/topographer:/app/out \
-                             ghcr.io/fugginold/topographer:latest
+                             ghcr.io/fugginold-unraid/topographer:latest
 
 Appdata is the same directory the old native install used, so saved topologies
 and widgets carry over untouched.

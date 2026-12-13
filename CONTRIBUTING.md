@@ -110,7 +110,7 @@ These are not style preferences. Each one has broken something real.
    **server** first (it builds the bundle from its own repo — `AGENT_PATHS` in
    `renderers/html/agent_bundle.py`), then re-run the bootstrap on the client to re-fetch.
 9. **A push to `main` ships to every user.** `.github/workflows/docker.yml` fires on `main` and
-   republishes `ghcr.io/fugginold/topographer:latest` — the image the Unraid Community Applications
+   republishes `ghcr.io/fugginold-unraid/topographer:latest` — the image the Unraid Community Applications
    template pulls — and `templates/topographer.xml` serves its `TemplateURL` and `ReadMe` from
    `/main/`, so CA picks up whatever landed. Merging is a release, not a save. Work on `dev`; CI
    runs there and `docker.yml` does not.

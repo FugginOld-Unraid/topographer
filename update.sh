@@ -5,21 +5,21 @@
 # are gitignored, so they're never in the tarball and survive the extract.
 #
 #   fresh install (no git needed):
-#     curl -fsSL https://raw.githubusercontent.com/FugginOld/topographer/main/update.sh | bash
+#     curl -fsSL https://raw.githubusercontent.com/FugginOld-Unraid/topographer/main/update.sh | bash
 #   update an existing install (or re-run the one-liner):
 #     ~/topographer/update.sh
 #   options pass straight through to install.sh, e.g.:
 #     TOPO_TOKEN=secret ~/topographer/update.sh
 set -euo pipefail
 
-REPO="${TOPO_REPO:-https://github.com/FugginOld/topographer}"
+REPO="${TOPO_REPO:-https://github.com/FugginOld-Unraid/topographer}"
 TARURL="${REPO%.git}/archive/refs/heads/main.tar.gz"
 
 # Unraid updates by pulling the image, not by fetching source — bail before the
 # download rather than after (install.sh would refuse anyway).
 if [ -f /etc/unraid-version ]; then
   echo "Unraid detected — update the container instead:"
-  echo "  docker pull ghcr.io/fugginold/topographer:latest && docker restart topographer"
+  echo "  docker pull ghcr.io/fugginold-unraid/topographer:latest && docker restart topographer"
   echo "  (Community Applications does this for you.)"
   echo
   echo "Still on the older native install? ./uninstall.sh removes it, data untouched."
